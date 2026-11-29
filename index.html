@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="images/icon/icon-192.png?v=2">
 <meta name="apple-mobile-web-app-title" content="TONY-T">
 <!-- 更新お知らせ用の版番号：サイトを更新したら数字を新しくする（変えなければお知らせは出ない） -->
-<meta name="site-version" content="202611270129">
+<meta name="site-version" content="202611290926">
 <meta name="description" content="DJ Tony-T（トニーティー）のオフィシャルサイト。R&B・Amapiano・HipHop・House・Reggaeをクロスオーバーさせるプレイが持ち味。月例パーティ「FUN TIME」をはじめ各地でプレイ。DJミックス、オリジナルビート、イベント情報、会場へのアクセスを掲載。">
 <!-- Googleに「DJ Tony-T」というアーティストのサイトだと伝える情報 -->
 <script type="application/ld+json">
@@ -50,6 +50,66 @@
   "inLanguage": "ja"
  }
 ]
+</script>
+<!-- Google向け：次回イベント情報（終了後は削除） -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "MusicEvent",
+ "name": "NISHI KOYAMA NIGHT VOL.5",
+ "startDate": "2026-12-19T18:30:00+09:00",
+ "endDate": "2026-12-20T00:00:00+09:00",
+ "eventStatus": "https://schema.org/EventScheduled",
+ "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+ "image": "https://tonyhiroshi.github.io/tony-t-dj/images/event-nishikoyama-night-vol5.webp",
+ "location": {
+  "@type": "Place",
+  "name": "AjiTo",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "原町1-9-7 タジリハイム102",
+   "addressLocality": "目黒区",
+   "addressRegion": "東京都",
+   "addressCountry": "JP"
+  }
+ },
+ "offers": {
+  "@type": "Offer",
+  "price": "1000",
+  "priceCurrency": "JPY"
+ },
+ "performer": [
+  {
+   "@type": "MusicGroup",
+   "name": "DJ Tony-T"
+  },
+  {
+   "@type": "MusicGroup",
+   "name": "YASUTAMAN"
+  },
+  {
+   "@type": "MusicGroup",
+   "name": "TAKABON"
+  },
+  {
+   "@type": "MusicGroup",
+   "name": "KENTARO"
+  },
+  {
+   "@type": "MusicGroup",
+   "name": "TEMGIN"
+  },
+  {
+   "@type": "MusicGroup",
+   "name": "HUSTLE SOUND"
+  },
+  {
+   "@type": "MusicGroup",
+   "name": "SCOON"
+  }
+ ],
+ "url": "https://tonyhiroshi.github.io/tony-t-dj/#events"
+}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DJ Tony-T">
@@ -2338,10 +2398,10 @@
     <h2 class="section-title reveal">Events</h2>
     <div class="section-line reveal"></div>
     <div class="event-flyer reveal" id="latest-flyer">
-      <img src="images/event-nishikoyama-night-vol4.webp" alt="NISHI KOYAMA NIGHT VOL.4 — AJITO 2026.11.21" onclick="openFlyer()" loading="lazy">
-      <div class="event-flyer-cap" data-date="2026-11-21">
+      <img src="images/event-nishikoyama-night-vol5.webp" alt="NISHI KOYAMA NIGHT VOL.5 — AJITO 2026.12.19" onclick="openFlyer()" loading="lazy">
+      <div class="event-flyer-cap" data-date="2026-12-19">
         <span class="event-status upcoming">Upcoming</span>
-        <p>NISHI KOYAMA NIGHT VOL.4 ／ AJITO<br>2026.11.21 (SAT) 19:00–24:00 ／ DJ's: SEA-BASS, TONY-T, SCOON</p>
+        <p>NISHI KOYAMA NIGHT VOL.5 ／ AJITO<br>2026.12.19 (SAT) 18:30–24:00 ／ ¥1,000 1D<br>DJ's &amp; Selector: TONY-T, YASUTAMAN, TAKABON, KENTARO, TEMGIN, HUSTLE SOUND, SCOON</p>
       </div>
     </div>
     <div class="events-list">
@@ -2351,8 +2411,8 @@
           <div class="event-day">19</div>
         </div>
         <div class="event-details">
-          <h3>NEXT EVENT</h3>
-          <p>2026.12.19 (SAT) ／ 会場・時間・詳細は近日公開</p>
+          <h3>NISHI KOYAMA NIGHT VOL.5 — AJITO 西小山</h3>
+          <p>18:30–24:00 / ¥1,000 1D / HIP HOP・R&amp;B・REGGAE</p>
         </div>
         <span class="event-status upcoming">Upcoming</span>
       </div>
@@ -3166,6 +3226,7 @@ let currentIdx = 0;
 const EVENT_FLYERS = [
   { date: '2026-10-11', title: 'FUNTIME SPECIAL — AjiTo 4th Anniversary', venue: 'AJITO', cat: 'funtime', img: 'images/event-funtime-special.webp' },
   { date: '2026-11-21', title: 'NISHI KOYAMA NIGHT VOL.4', venue: 'AJITO', cat: 'nishikoyama', img: 'images/event-nishikoyama-night-vol4.webp', bg: '#298974' },
+  { date: '2026-12-19', title: 'NISHI KOYAMA NIGHT VOL.5', venue: 'AJITO', cat: 'nishikoyama', img: 'images/event-nishikoyama-night-vol5.webp', bg: '#000' },
 ];
 (function addPastFlyersToGallery(){
   const grid = document.querySelector('.gallery-grid'); if (!grid) return;
@@ -3208,7 +3269,7 @@ function openArtwork() {
 }
 function openFlyer() {
   const lb = document.getElementById('lightbox');
-  document.getElementById('lightboxImg').src = 'images/event-nishikoyama-night-vol4.webp';
+  document.getElementById('lightboxImg').src = 'images/event-nishikoyama-night-vol5.webp';
   lb.classList.add('active');
   document.body.style.overflow = 'hidden';
   document.querySelector('.lightbox-nav.prev').style.display = 'none';
