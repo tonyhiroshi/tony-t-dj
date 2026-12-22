@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="images/icon/icon-192.png?v=2">
 <meta name="apple-mobile-web-app-title" content="TONY-T">
 <!-- 更新お知らせ用の版番号：サイトを更新したら数字を新しくする（変えなければお知らせは出ない） -->
-<meta name="site-version" content="202611300225">
+<meta name="site-version" content="202612221900">
 <meta name="description" content="DJ Tony-T（トニーティー）のオフィシャルサイト。R&B・Amapiano・HipHop・House・Reggaeをクロスオーバーさせるプレイが持ち味。月例パーティ「FUN TIME」をはじめ各地でプレイ。DJミックス、オリジナルビート、イベント情報、会場へのアクセスを掲載。">
 <!-- Googleに「DJ Tony-T」というアーティストのサイトだと伝える情報 -->
 <script type="application/ld+json">
@@ -1058,6 +1058,16 @@
     height: 3px;
     background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue), var(--neon-pink));
   }
+  /* 1つのミックスを2セットで載せるとき：上のカード（set-head）と続きのカード（set-cont）を1枚に見せる */
+  .featured-player.set-head { margin-bottom: 0; border-bottom: none; border-radius: 20px 20px 0 0; padding-bottom: 1rem; }
+  .featured-player.set-cont { border-top: 1px dashed rgba(180,74,255,0.25); border-radius: 0 0 20px 20px; padding-top: 1.2rem; }
+  .featured-player.set-cont::before, .set-cont .featured-label, .set-cont .player-artwork, .set-cont .mix-genre-tag, .set-cont .player-info h3, .set-cont .player-meta { display: none; }
+  .set-cont .player-layout { grid-template-columns: 1fr; padding-left: calc(160px + 2rem); }
+  .set-badge { display: flex; align-items: center; gap: 0.6rem; margin: 1rem 0 0.4rem; font-weight: 700; letter-spacing: 2px; font-size: 0.85rem; color: #c77dff; }
+  .set-badge span { border: 1px solid rgba(199,125,255,0.5); border-radius: 999px; padding: 0.15rem 0.7rem; }
+  .set-badge em { font-style: normal; opacity: 0.7; font-weight: 500; letter-spacing: 1px; }
+  .set-cont .set-badge { margin-top: 0; }
+  @media (max-width: 700px) { .set-cont .player-layout { padding-left: 0; } }
   .featured-label {
     font-family: 'Orbitron', sans-serif;
     font-size: 0.7rem;
@@ -1632,7 +1642,7 @@
     <div class="section-line reveal"></div>
 
     <!-- Featured Player 8: NISHI KOYAMA NIGHT VOL.5 2026.12.19 (1st set) -->
-    <div class="featured-player reveal" id="playlist-nishikoyama-night-vol5-1st-mix">
+    <div class="featured-player reveal set-head" id="playlist-nishikoyama-night-vol5-1st-mix">
       <div class="featured-label">&#9654; Now Playing</div>
       <div class="player-layout">
         <div class="player-artwork" id="playerArtwork8" style="cursor:pointer" onclick="openArtwork8()">
@@ -1640,9 +1650,10 @@
           <div class="vinyl-spin"></div>
         </div>
         <div class="player-info">
-          <div class="mix-genre-tag">Christmas Mix 1</div>
+          <div class="mix-genre-tag">Christmas Mix</div>
           <h3>NISHI KOYAMA NIGHT VOL.5 <span style="font-size:0.55em;color:#00d4ff;font-weight:400;letter-spacing:0.1em;">- One take</span></h3>
-          <div class="player-meta">Tony-T / Recorded 2026.12.19 @ AJITO (1st set) / 31:35</div>
+          <div class="player-meta">Tony-T / Recorded 2026.12.19 @ AJITO / 2 sets</div>
+          <div class="set-badge"><span>1st SET</span><em>31:35 ・ 12 tracks</em></div>
           <div class="player-controls">
             <button class="play-btn" id="playBtn8" onclick="togglePlay8()">
               <svg id="playIcon8" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
@@ -1665,7 +1676,7 @@
       </div>
       <audio id="audioPlayer8" preload="none" src="audio/dj-mix-nishikoyama-night-2026-12-19-1st.mp3"></audio>
       <details class="tracklist">
-        <summary>Track List <span class="tl-count">12 tracks</span></summary>
+        <summary>1st SET Track List <span class="tl-count">12 tracks</span></summary>
         <ol>
           <li><span class="tl-time"></span><span class="tl-title">This Christmas - Tomcio Remix</span><span class="tl-artist">Donny Hathaway</span></li>
           <li><span class="tl-time"></span><span class="tl-title">Memories - Dillon Francis Remix</span><span class="tl-artist">Maroon 5</span></li>
@@ -1684,7 +1695,7 @@
     </div>
 
     <!-- Featured Player 7: NISHI KOYAMA NIGHT VOL.5 2026.12.19 -->
-    <div class="featured-player reveal" id="playlist-nishikoyama-night-vol5-mix" style="margin-top:2rem;">
+    <div class="featured-player reveal set-cont" id="playlist-nishikoyama-night-vol5-mix">
       <div class="featured-label">&#9654; Now Playing</div>
       <div class="player-layout">
         <div class="player-artwork" id="playerArtwork7" style="cursor:pointer" onclick="openArtwork7()">
@@ -1695,6 +1706,7 @@
           <div class="mix-genre-tag">Christmas Mix 2</div>
           <h3>NISHI KOYAMA NIGHT VOL.5 <span style="font-size:0.55em;color:#00d4ff;font-weight:400;letter-spacing:0.1em;">- One take</span></h3>
           <div class="player-meta">Tony-T / Recorded 2026.12.19 @ AJITO (2nd set) / 45:10</div>
+          <div class="set-badge"><span>2nd SET</span><em>45:10 ・ 18 tracks</em></div>
           <div class="player-controls">
             <button class="play-btn" id="playBtn7" onclick="togglePlay7()">
               <svg id="playIcon7" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
@@ -1717,7 +1729,7 @@
       </div>
       <audio id="audioPlayer7" preload="none" src="audio/dj-mix-nishikoyama-night-2026-12-19.mp3"></audio>
       <details class="tracklist">
-        <summary>Track List <span class="tl-count">18 tracks</span></summary>
+        <summary>2nd SET Track List <span class="tl-count">18 tracks</span></summary>
         <ol>
           <li><span class="tl-time"></span><span class="tl-title">Through The Fire (Best Of House Covers Edit)</span><span class="tl-artist">GTS feat. Melodie Sexton</span></li>
           <li><span class="tl-time"></span><span class="tl-title">Love Never Felt So Good (DM Classic Radio Mix)</span><span class="tl-artist">Michael Jackson</span></li>
