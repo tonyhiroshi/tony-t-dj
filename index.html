@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="images/icon/icon-192.png?v=2">
 <meta name="apple-mobile-web-app-title" content="TONY-T">
 <!-- 更新お知らせ用の版番号：サイトを更新したら数字を新しくする（変えなければお知らせは出ない） -->
-<meta name="site-version" content="202611300225">
+<meta name="site-version" content="202612221900">
 <meta name="description" content="DJ Tony-T（トニーティー）のオフィシャルサイト。R&B・Amapiano・HipHop・House・Reggaeをクロスオーバーさせるプレイが持ち味。月例パーティ「FUN TIME」をはじめ各地でプレイ。DJミックス、オリジナルビート、イベント情報、会場へのアクセスを掲載。">
 <!-- Googleに「DJ Tony-T」というアーティストのサイトだと伝える情報 -->
 <script type="application/ld+json">
@@ -1058,6 +1058,16 @@
     height: 3px;
     background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue), var(--neon-pink));
   }
+  /* 1つのミックスを2セットで載せるとき：上のカード（set-head）と続きのカード（set-cont）を1枚に見せる */
+  .featured-player.set-head { margin-bottom: 0; border-bottom: none; border-radius: 20px 20px 0 0; padding-bottom: 1rem; }
+  .featured-player.set-cont { border-top: 1px dashed rgba(180,74,255,0.25); border-radius: 0 0 20px 20px; padding-top: 1.2rem; }
+  .featured-player.set-cont::before, .set-cont .featured-label, .set-cont .player-artwork, .set-cont .mix-genre-tag, .set-cont .player-info h3, .set-cont .player-meta { display: none; }
+  .set-cont .player-layout { grid-template-columns: 1fr; padding-left: calc(160px + 2rem); }
+  .set-badge { display: flex; align-items: center; gap: 0.6rem; margin: 1rem 0 0.4rem; font-weight: 700; letter-spacing: 2px; font-size: 0.85rem; color: #c77dff; }
+  .set-badge span { border: 1px solid rgba(199,125,255,0.5); border-radius: 999px; padding: 0.15rem 0.7rem; }
+  .set-badge em { font-style: normal; opacity: 0.7; font-weight: 500; letter-spacing: 1px; }
+  .set-cont .set-badge { margin-top: 0; }
+  @media (max-width: 700px) { .set-cont .player-layout { padding-left: 0; } }
   .featured-label {
     font-family: 'Orbitron', sans-serif;
     font-size: 0.7rem;
@@ -1084,7 +1094,7 @@
     flex-shrink: 0;
   }
   /* NISHI KOYAMA NIGHT VOL.4：丸いアートワークの外側の四角い枠を紫に */
-  #playerArtwork6 { background: linear-gradient(135deg, #6a1bb5, #b44aff); }
+  #playerArtwork6, #playerArtwork7, #playerArtwork8 { background: linear-gradient(135deg, #6a1bb5, #b44aff); }
   .player-artwork img {
     width: 100%; height: 100%;
     object-fit: cover;
@@ -1631,8 +1641,120 @@
     <h2 class="section-title reveal">Music</h2>
     <div class="section-line reveal"></div>
 
+    <!-- Featured Player 8: NISHI KOYAMA NIGHT VOL.5 2026.12.19 (1st set) -->
+    <div class="featured-player reveal set-head" id="playlist-nishikoyama-night-vol5-1st-mix">
+      <div class="featured-label">&#9654; Now Playing</div>
+      <div class="player-layout">
+        <div class="player-artwork" id="playerArtwork8" style="cursor:pointer" onclick="openArtwork8()">
+          <img loading="lazy" decoding="async" src="images/nishikoyama-night-vol5-circle.webp" alt="NISHI KOYAMA NIGHT VOL.5 — Tony-T @ AJITO 2026.12.19">
+          <div class="vinyl-spin"></div>
+        </div>
+        <div class="player-info">
+          <div class="mix-genre-tag">Christmas Mix</div>
+          <h3>NISHI KOYAMA NIGHT VOL.5 <span style="font-size:0.55em;color:#00d4ff;font-weight:400;letter-spacing:0.1em;">- One take</span></h3>
+          <div class="player-meta">Tony-T / Recorded 2026.12.19 @ AJITO / 2 sets</div>
+          <div class="set-badge"><span>1st SET</span><em>31:35 ・ 12 tracks</em></div>
+          <div class="player-controls">
+            <button class="play-btn" id="playBtn8" onclick="togglePlay8()">
+              <svg id="playIcon8" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+            </button>
+            <div class="progress-container">
+              <div class="progress-bar" id="progressBar8">
+                <div class="progress-fill" id="progressFill8"></div>
+              </div>
+              <div class="time-display">
+                <span id="currentTime8">00:00</span>
+                <span id="totalTime8">31:35</span>
+              </div>
+            </div>
+            <div class="volume-control">
+              <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+              <input type="range" class="volume-slider" id="volumeSlider8" min="0" max="1" step="0.05" value="1" oninput="setVolume8(this.value)">
+            </div>
+          </div>
+        </div>
+      </div>
+      <audio id="audioPlayer8" preload="none" src="audio/dj-mix-nishikoyama-night-2026-12-19-1st.mp3"></audio>
+      <details class="tracklist">
+        <summary>1st SET Track List <span class="tl-count">12 tracks</span></summary>
+        <ol>
+          <li><span class="tl-time"></span><span class="tl-title">This Christmas - Tomcio Remix</span><span class="tl-artist">Donny Hathaway</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Memories - Dillon Francis Remix</span><span class="tl-artist">Maroon 5</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Every Time (Sensibility Mix)</span><span class="tl-artist">C-Ya</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Last Christmas</span><span class="tl-artist">Ariana Grande</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Driving Home for Christmas - Da Phonk Remix</span><span class="tl-artist">Chris Rea</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Santa Tell Me - KidCutUp Remix</span><span class="tl-artist">Ariana Grande</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Mistletoe - Da Phonk &amp; Joan Qveralt Remix</span><span class="tl-artist">Justin Bieber</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">We Belong Together - Alryz Remix</span><span class="tl-artist">Mariah Carey</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Last Christmas (Amazon Original)</span><span class="tl-artist">Mary J. Blige</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Christmas Trees (Dirty)</span><span class="tl-artist">Lil Duval</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Jingle Bells - Luis R Remix</span><span class="tl-artist">Frank Sinatra</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Someday At Christmas - Trayze Remix</span><span class="tl-artist">Stevie Wonder</span></li>
+        </ol>
+      </details>
+    </div>
+
+    <!-- Featured Player 7: NISHI KOYAMA NIGHT VOL.5 2026.12.19 -->
+    <div class="featured-player reveal set-cont" id="playlist-nishikoyama-night-vol5-mix">
+      <div class="featured-label">&#9654; Now Playing</div>
+      <div class="player-layout">
+        <div class="player-artwork" id="playerArtwork7" style="cursor:pointer" onclick="openArtwork7()">
+          <img loading="lazy" decoding="async" src="images/nishikoyama-night-vol5-circle.webp" alt="NISHI KOYAMA NIGHT VOL.5 — Tony-T @ AJITO 2026.12.19">
+          <div class="vinyl-spin"></div>
+        </div>
+        <div class="player-info">
+          <div class="mix-genre-tag">Christmas Mix 2</div>
+          <h3>NISHI KOYAMA NIGHT VOL.5 <span style="font-size:0.55em;color:#00d4ff;font-weight:400;letter-spacing:0.1em;">- One take</span></h3>
+          <div class="player-meta">Tony-T / Recorded 2026.12.19 @ AJITO (2nd set) / 45:10</div>
+          <div class="set-badge"><span>2nd SET</span><em>45:10 ・ 18 tracks</em></div>
+          <div class="player-controls">
+            <button class="play-btn" id="playBtn7" onclick="togglePlay7()">
+              <svg id="playIcon7" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+            </button>
+            <div class="progress-container">
+              <div class="progress-bar" id="progressBar7">
+                <div class="progress-fill" id="progressFill7"></div>
+              </div>
+              <div class="time-display">
+                <span id="currentTime7">00:00</span>
+                <span id="totalTime7">45:10</span>
+              </div>
+            </div>
+            <div class="volume-control">
+              <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+              <input type="range" class="volume-slider" id="volumeSlider7" min="0" max="1" step="0.05" value="1" oninput="setVolume7(this.value)">
+            </div>
+          </div>
+        </div>
+      </div>
+      <audio id="audioPlayer7" preload="none" src="audio/dj-mix-nishikoyama-night-2026-12-19.mp3"></audio>
+      <details class="tracklist">
+        <summary>2nd SET Track List <span class="tl-count">18 tracks</span></summary>
+        <ol>
+          <li><span class="tl-time"></span><span class="tl-title">Through The Fire (Best Of House Covers Edit)</span><span class="tl-artist">GTS feat. Melodie Sexton</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Love Never Felt So Good (DM Classic Radio Mix)</span><span class="tl-artist">Michael Jackson</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Broken Hearts Heal</span><span class="tl-artist">Janet Jackson</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Die With A Smile - AJAY Remix</span><span class="tl-artist">Lady Gaga &amp; Bruno Mars</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Everything (Curtis And Moore Vocal Mix)</span><span class="tl-artist">Mary J. Blige</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">It&#x27;s Beginning To Look A Lot Like Christmas - Richastic Remix (Intro)</span><span class="tl-artist">Michael Bublé</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">クリスマス・イブ</span><span class="tl-artist">山下達郎</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Last Christmas</span><span class="tl-artist">Ally Brooke</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">The Best Things In Life Are Free (C.J.&#x27;s U.K. 7&quot; With Rap)</span><span class="tl-artist">Bell Biv DeVoe</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Danceteria - Tall Boys Just Dance Acap Intro (Dirty)</span><span class="tl-artist">Madonna</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Ain&#x27;t No Fun - Spryte Something About Your Love Edit (Dirty)</span><span class="tl-artist">Nate Dogg ft. Snoop Dogg</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Alive With The G-Funk (Original Mix)</span><span class="tl-artist">Popcorn Poppers</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Shake Ya Rump (Original Mix)</span><span class="tl-artist">Block &amp; Crown</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Single Lady (Original Mix)</span><span class="tl-artist">Block &amp; Crown, Maickel Telussa</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Rain On Me</span><span class="tl-artist">Lady Gaga</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Santa Tell Me - Lincoln Baio Golden Edit</span><span class="tl-artist">Ariana Grande</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Fall In Luv (Extended Mix)</span><span class="tl-artist">Disco Gurls</span></li>
+          <li><span class="tl-time"></span><span class="tl-title">Return Of The Mack - Eddie Boy vs Tall Boys 125-98 Transition</span><span class="tl-artist">Mark Morrison</span></li>
+        </ol>
+      </details>
+    </div>
+
     <!-- Featured Player 6: NISHI KOYAMA NIGHT VOL.4 2026.11.21 -->
-    <div class="featured-player reveal" id="playlist-nishikoyama-night-mix">
+    <div class="featured-player reveal" id="playlist-nishikoyama-night-mix" style="margin-top:2rem;">
       <div class="featured-label">&#9654; Now Playing</div>
       <div class="player-layout">
         <div class="player-artwork" id="playerArtwork6" style="cursor:pointer" onclick="openArtwork6()">
@@ -3215,6 +3337,120 @@ function openArtwork6() {
   lb.classList.add('active');
 }
 
+// ===== AUDIO PLAYER 7 (NISHI KOYAMA NIGHT VOL.5) =====
+const audio7 = document.getElementById('audioPlayer7');
+const playIcon7 = document.getElementById('playIcon7');
+const progressFill7 = document.getElementById('progressFill7');
+const currentTimeEl7 = document.getElementById('currentTime7');
+const totalTimeEl7 = document.getElementById('totalTime7');
+const playerArtwork7 = document.getElementById('playerArtwork7');
+
+function pauseCustomPlayer7() {
+  if (!audio7.paused) audio7.pause();
+  playIcon7.innerHTML = '<polygon points="5,3 19,12 5,21"/>';
+  playerArtwork7.classList.remove('playing');
+}
+
+function togglePlay7() {
+  if (audio7.paused) {
+    stopAllSpotify();
+    pauseCustomPlayer(); pauseCustomPlayer2(); pauseCustomPlayer3(); pauseCustomPlayer4(); pauseCustomPlayer5(); pauseCustomPlayer6();
+    originals.forEach((t, i) => {
+      if (!t.audio.paused) {
+        t.audio.pause();
+        document.getElementById('origPlayIcon' + (i+1)).innerHTML = '<polygon points="5,3 19,12 5,21"/>';
+        document.getElementById('originalPlayer' + (i+1)).classList.remove('playing');
+      }
+    });
+    audio7.play();
+    playIcon7.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+    playerArtwork7.classList.add('playing');
+  } else {
+    pauseCustomPlayer7();
+  }
+}
+// 他のプレイヤーが再生を始めたらこのプレイヤーは止める
+document.addEventListener('play', e => { if (e.target !== audio7 && !audio7.paused) pauseCustomPlayer7(); }, true);
+
+audio7.addEventListener('timeupdate', () => {
+  if (audio7.duration && !seekDragging.has(audio7)) {
+    progressFill7.style.width = (audio7.currentTime / audio7.duration * 100) + '%';
+    currentTimeEl7.textContent = formatTime(audio7.currentTime);
+  }
+});
+audio7.addEventListener('loadedmetadata', () => { totalTimeEl7.textContent = formatTime(audio7.duration); });
+audio7.addEventListener('ended', () => {
+  pauseCustomPlayer7();
+  progressFill7.style.width = '0%';
+  currentTimeEl7.textContent = '00:00';
+});
+function setVolume7(v) { audio7.volume = v; }
+audio7.volume = 1.0;
+
+// Artwork lightbox for NISHI KOYAMA NIGHT
+function openArtwork7() {
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightboxImg').src = 'images/nishikoyama-night-vol5-circle.webp';
+  lb.classList.add('active');
+}
+
+// ===== AUDIO PLAYER 8 (NISHI KOYAMA NIGHT VOL.5 1st set) =====
+const audio8 = document.getElementById('audioPlayer8');
+const playIcon8 = document.getElementById('playIcon8');
+const progressFill8 = document.getElementById('progressFill8');
+const currentTimeEl8 = document.getElementById('currentTime8');
+const totalTimeEl8 = document.getElementById('totalTime8');
+const playerArtwork8 = document.getElementById('playerArtwork8');
+
+function pauseCustomPlayer8() {
+  if (!audio8.paused) audio8.pause();
+  playIcon8.innerHTML = '<polygon points="5,3 19,12 5,21"/>';
+  playerArtwork8.classList.remove('playing');
+}
+
+function togglePlay8() {
+  if (audio8.paused) {
+    stopAllSpotify();
+    pauseCustomPlayer(); pauseCustomPlayer2(); pauseCustomPlayer3(); pauseCustomPlayer4(); pauseCustomPlayer5(); pauseCustomPlayer6(); pauseCustomPlayer7();
+    originals.forEach((t, i) => {
+      if (!t.audio.paused) {
+        t.audio.pause();
+        document.getElementById('origPlayIcon' + (i+1)).innerHTML = '<polygon points="5,3 19,12 5,21"/>';
+        document.getElementById('originalPlayer' + (i+1)).classList.remove('playing');
+      }
+    });
+    audio8.play();
+    playIcon8.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+    playerArtwork8.classList.add('playing');
+  } else {
+    pauseCustomPlayer8();
+  }
+}
+// 他のプレイヤーが再生を始めたらこのプレイヤーは止める
+document.addEventListener('play', e => { if (e.target !== audio8 && !audio8.paused) pauseCustomPlayer8(); }, true);
+
+audio8.addEventListener('timeupdate', () => {
+  if (audio8.duration && !seekDragging.has(audio8)) {
+    progressFill8.style.width = (audio8.currentTime / audio8.duration * 100) + '%';
+    currentTimeEl8.textContent = formatTime(audio8.currentTime);
+  }
+});
+audio8.addEventListener('loadedmetadata', () => { totalTimeEl8.textContent = formatTime(audio8.duration); });
+audio8.addEventListener('ended', () => {
+  pauseCustomPlayer8();
+  progressFill8.style.width = '0%';
+  currentTimeEl8.textContent = '00:00';
+});
+function setVolume8(v) { audio8.volume = v; }
+audio8.volume = 1.0;
+
+// Artwork lightbox for NISHI KOYAMA NIGHT
+function openArtwork8() {
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightboxImg').src = 'images/nishikoyama-night-vol5-circle.webp';
+  lb.classList.add('active');
+}
+
 // Artwork lightbox for 90s R&B
 function openArtwork2() {
   const lb = document.getElementById('lightbox');
@@ -3504,6 +3740,8 @@ enableSeek(document.getElementById('progressBar3'), audio3, progressFill3, curre
 enableSeek(document.getElementById('progressBar4'), audio4, progressFill4, currentTimeEl4);
 enableSeek(document.getElementById('progressBar5'), audio5, progressFill5, currentTimeEl5);
 enableSeek(document.getElementById('progressBar6'), audio6, progressFill6, currentTimeEl6);
+enableSeek(document.getElementById('progressBar7'), audio7, progressFill7, currentTimeEl7);
+enableSeek(document.getElementById('progressBar8'), audio8, progressFill8, currentTimeEl8);
 originals.forEach((t, i) => {
   const fill = document.getElementById('origProgress' + (i+1));
   enableSeek(fill.parentElement, t.audio, fill, document.getElementById('origTime' + (i+1)));
@@ -4054,7 +4292,7 @@ document.querySelectorAll('.venue-map-toggle').forEach(btn => btn.addEventListen
 (function(){
   const mixes = [
     ['audioPlayer', 'pauseCustomPlayer'], ['audioPlayer2', 'pauseCustomPlayer2'], ['audioPlayer3', 'pauseCustomPlayer3'],
-    ['audioPlayer4', 'pauseCustomPlayer4'], ['audioPlayer5', 'pauseCustomPlayer5'], ['audioPlayer6', 'pauseCustomPlayer6']
+    ['audioPlayer4', 'pauseCustomPlayer4'], ['audioPlayer5', 'pauseCustomPlayer5'], ['audioPlayer6', 'pauseCustomPlayer6'], ['audioPlayer7', 'pauseCustomPlayer7'], ['audioPlayer8', 'pauseCustomPlayer8']
   ].map(([id, fn]) => ({ au: document.getElementById(id), stop: () => { const f = window[fn]; if (typeof f === 'function') f(); else document.getElementById(id)?.pause(); } }))
    .filter(m => m.au);
   const origs = (typeof originals !== 'undefined' ? originals : []).map((t, i) => ({ au: t.audio, stop: () => {
