@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="images/icon/icon-192.png?v=2">
 <meta name="apple-mobile-web-app-title" content="TONY-T">
 <!-- 更新お知らせ用の版番号：サイトを更新したら数字を新しくする（変えなければお知らせは出ない） -->
-<meta name="site-version" content="202612222210">
+<meta name="site-version" content="202612222220">
 <meta name="description" content="DJ Tony-T（トニーティー）のオフィシャルサイト。R&B・Amapiano・HipHop・House・Reggaeをクロスオーバーさせるプレイが持ち味。月例パーティ「FUN TIME」をはじめ各地でプレイ。DJミックス、オリジナルビート、イベント情報、会場へのアクセスを掲載。">
 <!-- Googleに「DJ Tony-T」というアーティストのサイトだと伝える情報 -->
 <script type="application/ld+json">
@@ -1096,6 +1096,11 @@
   /* NISHI KOYAMA NIGHT VOL.4：丸いアートワークの外側の四角い枠を紫に */
   #playerArtwork6 { background: linear-gradient(135deg, #6a1bb5, #b44aff); }
   #playerArtwork7, #playerArtwork8 { background: linear-gradient(135deg, #8b0a1a, #e0102a); }
+  /* VOL.5（クリスマス）：四角い枠の角にリースを飾る */
+  .player-artwork .wreath { position: absolute; z-index: 3; width: 42px; height: 44px; background: url(images/wreath.svg) center/contain no-repeat; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+  .player-artwork .wreath.tl { top: 2px; left: 2px; }
+  .player-artwork .wreath.tr { top: 2px; right: 2px; }
+  @media (max-width: 700px) { .player-artwork .wreath { width: 50px; height: 52px; } }
   .player-artwork img {
     width: 100%; height: 100%;
     object-fit: cover;
@@ -1647,6 +1652,7 @@
       <div class="featured-label">&#9654; Now Playing</div>
       <div class="player-layout">
         <div class="player-artwork" id="playerArtwork8" style="cursor:pointer" onclick="openArtwork8()">
+          <span class="wreath tl" aria-hidden="true"></span><span class="wreath tr" aria-hidden="true"></span>
           <img loading="lazy" decoding="async" src="images/nishikoyama-night-vol5-circle.webp?v=2" alt="NISHI KOYAMA NIGHT VOL.5 — Tony-T @ AJITO 2026.12.19">
           <div class="vinyl-spin"></div>
         </div>
@@ -1700,6 +1706,7 @@
       <div class="featured-label">&#9654; Now Playing</div>
       <div class="player-layout">
         <div class="player-artwork" id="playerArtwork7" style="cursor:pointer" onclick="openArtwork7()">
+          <span class="wreath tl" aria-hidden="true"></span><span class="wreath tr" aria-hidden="true"></span>
           <img loading="lazy" decoding="async" src="images/nishikoyama-night-vol5-circle.webp?v=2" alt="NISHI KOYAMA NIGHT VOL.5 — Tony-T @ AJITO 2026.12.19">
           <div class="vinyl-spin"></div>
         </div>
